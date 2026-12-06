@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forex</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -15,61 +15,67 @@
 <style>
 :root{--bg:#0e1318;--p:#161d25;--b:#27313d;--t:#e8edf2;--m:#8996a3;--a:#ffb020}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:14px system-ui,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--t);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
 .brand{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--p);border-bottom:1px solid var(--b)}
 .brand img{width:40px;height:40px;border-radius:10px;background:#fff}
 .brand b{font-size:18px}
 .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--p);border-bottom:1px solid var(--b)}
-input,select,button{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:6px;padding:8px 10px;font:inherit}
+input,select,button{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:6px;padding:7px 10px;font:inherit}
 button{cursor:pointer}
 button.on{border-color:var(--a);color:var(--a)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a)}
-#key{flex:1 1 150px;direction:ltr}
-#sym{width:100px;direction:ltr}
-#info{padding:6px 10px;color:var(--m);min-height:30px}
-#info b{color:var(--a);font-weight:600}
-.panel{position:relative;margin:8px;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:var(--p)}
-.ph{display:flex;justify-content:space-between;align-items:center;direction:ltr;padding:4px 8px;color:var(--m);border-bottom:1px solid var(--b)}
+#key{flex:1 1 150px}
+#sym{width:104px}
+#info{padding:6px 10px;color:var(--m);min-height:28px}
+#st{padding:8px 10px 0;color:var(--a);font-weight:600}
+.panel{margin:8px;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:var(--p)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom:1px solid var(--b)}
+.ph select{font-weight:700}
 .pb{padding:2px 12px;margin-left:6px;line-height:1.4}
 .body{position:relative}
 .panel.min .body{display:none}
 .panel.hide{display:none}
 .panel.max .chart{height:72vh}
-.tag{position:absolute;top:6px;left:8px;z-index:3;color:var(--m);font-weight:700;pointer-events:none}
-.chart{height:38vh;min-height:250px;direction:ltr}
-.ov{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.vh{position:absolute;top:0;bottom:0;width:30px;margin-left:-15px;pointer-events:auto;touch-action:none;cursor:ew-resize}
-.vl{position:absolute;left:14px;top:0;bottom:0;border-left:2px dashed var(--c,var(--a))}
-.x{position:absolute;left:4px;top:26px;width:22px;height:22px;border-radius:50%;background:var(--c,var(--a));color:#111;text-align:center;line-height:21px;font-weight:700;cursor:pointer}
-.sh{position:absolute;top:0;bottom:0}
-.sh span{position:absolute;top:4px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.chart{height:38vh;min-height:250px}
+.ov{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.sl{position:absolute;inset:0;pointer-events:none}
+.sv{position:absolute;left:0;top:0;pointer-events:none}
+.sf{position:absolute;inset:0;z-index:5;pointer-events:auto;touch-action:none}
+.kn,.x{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;text-align:center;line-height:21px;font-size:13px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.kn{background:var(--p);border:2px solid var(--a);color:var(--a);cursor:grab}
+.x{background:#ef5350;color:#fff;font-weight:700;line-height:24px;cursor:pointer}
+.lb{position:absolute;font-size:11px;color:#fff;white-space:nowrap;pointer-events:none;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div class="brand"><img src="data:image/png;base64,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" alt="لوگو"><b dir="ltr">Forex</b></div>
+<div class="brand"><img src="data:image/png;base64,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" alt="Forex logo"><b>Forex</b></div>
 <div class="bar">
-  <input id="key" placeholder="Twelve Data API key" autocomplete="off">
-  <input id="sym" value="EUR/USD" aria-label="جفت‌ارز">
-  <button id="go">بارگذاری</button>
-  <select id="every" aria-label="آپدیت خودکار">
-    <option value="0">آپدیت دستی</option>
-    <option value="60">هر ۱ دقیقه</option>
-    <option value="180">هر ۳ دقیقه</option>
-    <option value="300" selected>هر ۵ دقیقه</option>
+  <input id="key" placeholder="Twelve Data API key" autocomplete="off" style="direction:ltr">
+  <input id="sym" value="EUR/USD" aria-label="Symbol" style="direction:ltr">
+  <button id="go">Load</button>
+  <select id="every" aria-label="Auto refresh">
+    <option value="0">Manual refresh</option>
+    <option value="60">Every 1 min</option>
+    <option value="180">Every 3 min</option>
+    <option value="300" selected>Every 5 min</option>
   </select>
-  <button id="bDay" class="on">انتخاب کندل</button>
-  <button id="bVl">خط عمودی</button>
-  <button id="bLine">خط افقی</button>
-  <button id="bNone">فقط نشانگر</button>
-  <button id="bXh" class="on">کراس موازی</button>
-  <button id="bSync">همگام زمان</button>
-  <button id="bFit">H1 روی بازه</button>
-  <button id="bClr">پاک‌سازی</button>
 </div>
-<div id="st" style="padding:8px 10px 0;color:var(--a);font-weight:600"></div>
-<div id="info">کلید API را وارد کن و بارگذاری بزن.</div>
-<div class="panel" id="pD"><div class="ph"><b>D1</b><span><button class="pb" data-p="D" data-a="min">—</button><button class="pb" data-p="D" data-a="max">⤢</button></span></div><div class="body"><div id="cd" class="chart"></div><div id="od" class="ov"></div></div></div>
-<div class="panel" id="pH"><div class="ph"><b>H1</b><span><button class="pb" data-p="H" data-a="min">—</button><button class="pb" data-p="H" data-a="max">⤢</button></span></div><div class="body"><div id="ch" class="chart"></div><div id="oh" class="ov"></div></div></div>
+<div class="bar">
+  <button id="bCur" class="on">Cursor</button>
+  <button id="bH">Horizontal Line</button>
+  <button id="bV">Vertical Line</button>
+  <button id="bTr">Trend Line</button>
+  <button id="bLong">Long Position</button>
+  <button id="bShort">Short Position</button>
+  <button id="bMag" class="on">Magnet</button>
+  <button id="bXh" class="on">Parallel Crosshair</button>
+  <button id="bSync" class="on">Time Sync</button>
+  <button id="bClr">Clear All</button>
+</div>
+<div id="st"></div>
+<div id="info"></div>
+<div class="panel" id="pT"><div class="ph"><select class="tf" id="tfT"></select><span><button class="pb" data-p="T" data-a="min">—</button><button class="pb" data-p="T" data-a="max">⤢</button></span></div><div class="body"><div id="cT" class="chart"></div><div id="oT" class="ov"></div></div></div>
+<div class="panel" id="pB"><div class="ph"><select class="tf" id="tfB"></select><span><button class="pb" data-p="B" data-a="min">—</button><button class="pb" data-p="B" data-a="max">⤢</button></span></div><div class="body"><div id="cB" class="chart"></div><div id="oB" class="ov"></div></div></div>
 
 <script>
 (function(){
@@ -78,7 +84,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
          'https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/4.1.3/lightweight-charts.standalone.production.js'];
   var tried=[];
   function t(i){
-    if(i>=U.length){document.getElementById('st').textContent='خطا: کتابخانه چارت از هیچ‌کدام از سه منبع لود نشد. آدرس‌های امتحان‌شده: '+tried.join(' | ');return;}
+    if(i>=U.length){document.getElementById('st').textContent='Error: chart library failed to load from '+tried.join(', ');return;}
     var e=document.createElement('script');e.src=U[i];
     e.onload=function(){if(typeof LightweightCharts==='undefined'){tried.push(U[i].split('/')[2]);t(i+1);}else main();};
     e.onerror=function(){tried.push(U[i].split('/')[2]);t(i+1);};
@@ -89,11 +95,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 function main(){
 const $=id=>document.getElementById(id);
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const TFS={'1h':{l:'1H',sec:3600,n:5000},'4h':{l:'4H',sec:14400,n:3000},'1day':{l:'D1',sec:86400,n:1000},'1week':{l:'W1',sec:604800,n:600},'1month':{l:'MN',sec:2629800,n:300}};
+['tfT','tfB'].forEach(id=>{$(id).innerHTML=Object.keys(TFS).map(k=>'<option value="'+k+'">'+TFS[k].l+'</option>').join('');});
+
+// ---- symbol: restored, or filled from a link like ?symbol=XAU%2FUSD
 $('key').value=LS.get('td_key')||'';
 $('sym').value=LS.get('td_sym')||'EUR/USD';
-const HINT='روی یک کندل روزانه بزن تا دو خط عمودی (شروع کندل و شروع کندل بعدی) روی هر دو چارت بیفته؛ برای چند روز پشت‌سرهم، کندل آخر رو هم بزن. برای خط دلخواه، حالت «خط عمودی» رو بزن. خط‌ها رو بکش تا جابه‌جا شن و با × پاک کن.';
-$('info').textContent=HINT;
+let fromLink=false;
+try{
+  const q=new URLSearchParams(location.search);
+  const v=q.get('symbol')||q.get('s')||q.get('pair')||q.get('instrument')||q.get('ticker');
+  if(v&&v.trim()){$('sym').value=v.trim().toUpperCase();fromLink=true;}
+}catch(e){}
 
+// ---- date formats
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const p2=n=>String(n).padStart(2,'0');
@@ -104,240 +119,277 @@ const tickF=(t,type)=>{const d=new Date(t*1000);
   if(type===1)return MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2);
   if(type===2)return DN[d.getUTCDay()].slice(0,3)+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()];
   return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes());};
+
 const opt={autoSize:true,crosshair:{mode:0},layout:{background:{color:'#161d25'},textColor:'#8996a3'},
   grid:{vertLines:{color:'#202a35'},horzLines:{color:'#202a35'}},
   rightPriceScale:{borderColor:'#27313d'},
   timeScale:{borderColor:'#27313d',timeVisible:true,secondsVisible:false}};
-function mk(el,ov,sec,cf){
-  const c=LightweightCharts.createChart(el,Object.assign({},opt,{localization:{timeFormatter:cf},timeScale:Object.assign({},opt.timeScale,{tickMarkFormatter:tickF})}));
-  const s=c.addCandlestickSeries({upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350'});
-  const sl=document.createElement('div'); ov.appendChild(sl);
-  return {c,s,sec,el,ov,sl,els:new Map(),data:[],lock:0,key:'',pk:null,pt:0,xl:0};
+function mk(el,ov,tf){
+  const X={el,ov,tf,sec:TFS[tf].sec,data:[],last:'',first:true,xl:0,lock:0};
+  X.c=LightweightCharts.createChart(el,Object.assign({},opt,{
+    localization:{timeFormatter:t=>X.sec<86400?fDT(t):fDay(t)},
+    timeScale:Object.assign({},opt.timeScale,{tickMarkFormatter:tickF})}));
+  X.s=X.c.addCandlestickSeries({upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350'});
+  X.sl=document.createElement('div'); X.sl.className='sl'; ov.appendChild(X.sl);
+  return X;
 }
-const D=mk($('cd'),$('od'),86400,fDay), H=mk($('ch'),$('oh'),3600,fDT);
-let lastId=0, dayPair=null, xh=true, vl=[], nid=0, drag=null, mode='day', first=true, timer=null, lines=[];
+const ok=k=>TFS[k]?k:null;
+const T=mk($('cT'),$('oT'),ok(LS.get('tfT'))||'1day'), B=mk($('cB'),$('oB'),ok(LS.get('tfB'))||'1h');
+$('tfT').value=T.tf; $('tfB').value=B.tf;
+
+let mag=LS.get('mag')!=='0', dr=[], nid=0, mode='cur', pend=null, xh=true, sync=true, timer=null;
 const lb=(a,t)=>{let l=0,h=a.length;while(l<h){const m=(l+h)>>1;a[m].time<t?l=m+1:h=m}return l};
-const PAL=['255,176,32','79,195,247','186,104,200','129,199,132'];
-const dayOf=t=>Math.floor(t/86400)*86400;
-function rangeFor(X,a,b){ if(X!==D) return [a,b]; const lo=dayOf(a); let hi=dayOf(b); if(hi<=lo) hi=lo+86400; return [lo,hi]; }
-const sorted=()=>vl.slice().sort((a,b)=>a.t-b.t);
 
-async function load(iv,n){
+// ---- data
+async function fetchTD(X){
   const u='https://api.twelvedata.com/time_series?symbol='+encodeURIComponent($('sym').value.trim())+
-    '&interval='+iv+'&outputsize='+n+'&timezone=UTC&apikey='+encodeURIComponent($('key').value.trim());
+    '&interval='+X.tf+'&outputsize='+TFS[X.tf].n+'&timezone=UTC&apikey='+encodeURIComponent($('key').value.trim());
   const j=await (await fetch(u)).json();
-  if(j.status==='error'||!j.values) throw new Error(j.message||'پاسخ نامعتبر');
-  return j.values.map(v=>{
-    const s=v.datetime.length>10?v.datetime.replace(' ','T'):v.datetime+'T00:00:00';
-    return {time:Date.parse(s+'Z')/1000,open:+v.open,high:+v.high,low:+v.low,close:+v.close};
-  }).reverse().filter(b=>{const w=new Date(b.time*1000).getUTCDay();return w!==0&&w!==6;});
+  if(j.status==='error'||!j.values) throw new Error(j.message||'Invalid response');
+  let v=j.values.map(r=>{
+    const s=r.datetime.length>10?r.datetime.replace(' ','T'):r.datetime+'T00:00:00';
+    return {time:Date.parse(s+'Z')/1000,open:+r.open,high:+r.high,low:+r.low,close:+r.close};
+  }).reverse();
+  if(X.sec<=86400) v=v.filter(b=>{const w=new Date(b.time*1000).getUTCDay();return w!==0&&w!==6;}); // no Sat/Sun
+  X.data=v; X.s.setData(v);
 }
-
-async function refresh(){
-  $('st').style.color='var(--a)';$('st').textContent='در حال دریافت...';
+async function refresh(list){
+  list=list||[T,B];
+  $('st').style.color='var(--a)'; $('st').textContent='Loading...';
   try{
-    const [d,h]=await Promise.all([load('1day',500),load('1h',5000)]);
-    D.data=d; H.data=h; D.pk=H.pk=null; D.pt=H.pt=0; paint(D); paint(H);
-    if(first){
-      D.c.timeScale().setVisibleLogicalRange({from:d.length-40,to:d.length+3});
-      H.c.timeScale().setVisibleLogicalRange({from:h.length-120,to:h.length+5});
-      first=false;
-    }
-    $('st').style.color='var(--m)';$('st').textContent='آخرین آپدیت: '+new Date().toLocaleTimeString('fa-IR');
-    draw(); info();
-  }catch(e){ $('st').textContent='خطا: '+(e.message==='Failed to fetch'?'اتصال به api.twelvedata.com برقرار نشد (اینترنت، فیلتر یا VPN).':e.message); }
+    await Promise.all(list.map(fetchTD));
+    list.forEach(X=>{ if(X.first){X.first=false;const n=X.data.length;X.c.timeScale().setVisibleLogicalRange({from:n-60,to:n+4});} });
+    if(sync) follow(T,B,T.c.timeScale().getVisibleLogicalRange());
+    $('st').style.color='var(--m)'; $('st').textContent='Updated '+new Date().toLocaleTimeString('en-GB');
+  }catch(e){
+    $('st').style.color='var(--a)';
+    $('st').textContent='Error: '+(e.message==='Failed to fetch'?'cannot reach api.twelvedata.com (network, filter or VPN).':e.message);
+  }
 }
 
-// time <-> x on a chart (interpolated inside candles)
-function xOf(X,t){ // x of the candle that starts at (or right after) time t, using the chart's own time->x mapping
-  const a=X.data; if(!a.length) return null;
-  const i=Math.min(lb(a,t),a.length-1);
-  const x=X.c.timeScale().timeToCoordinate(a[i].time);
-  return (x===null||x===undefined||x!==x)?null:x;
+// ---- time <-> x, price <-> y
+function xOf(X,t){ // centre of the candle containing time t (extrapolated past the last candle)
+  const a=X.data,n=a.length; if(!n||t<a[0].time) return null;
+  const ts=X.c.timeScale(), j=lb(a,t+1)-1, xj=ts.timeToCoordinate(a[j].time);
+  if(xj===null||xj===undefined) return null;
+  if(j===n-1&&n>1&&t>=a[j].time+X.sec){
+    const xp=ts.timeToCoordinate(a[j-1].time);
+    if(xp!==null&&xp!==undefined) return xj+(t-a[j].time)/X.sec*(xj-xp);
+  }
+  return xj;
 }
-function xToTime(X,x){ // start time of the candle nearest to pixel x
+function xToTime(X,x){ // start of the candle nearest to pixel x
   const a=X.data, ts=X.c.timeScale(); if(!a.length) return null;
   let lo=0, hi=a.length-1;
-  while(hi-lo>1){
-    const m=(lo+hi)>>1, cx=ts.timeToCoordinate(a[m].time);
-    if(cx===null) return null;
-    if(cx<x) lo=m; else hi=m;
-  }
+  while(hi-lo>1){const m=(lo+hi)>>1, cx=ts.timeToCoordinate(a[m].time); if(cx===null) return null; if(cx<x) lo=m; else hi=m;}
   const cl=ts.timeToCoordinate(a[lo].time), ch=ts.timeToCoordinate(a[hi].time);
   if(cl===null||ch===null) return null;
   return Math.abs(cl-x)<=Math.abs(ch-x)?a[lo].time:a[hi].time;
 }
+const yOf=(X,p)=>{const y=X.s.priceToCoordinate(p);return (y===null||y===undefined)?null:y;};
 
-function mkHandle(X,id){
-  const el=document.createElement('div'); el.className='vh';
-  el.innerHTML='<div class="vl"></div><div class="x" data-x="1">×</div>';
-  el.addEventListener('pointerdown',e=>{
-    if(e.target.dataset.x){vl=vl.filter(o=>o.id!==id);draw();info();return;}
-    el.setPointerCapture(e.pointerId); drag={id,X}; lastId=id; e.preventDefault();
-  });
-  el.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==id) return;
-    const t=xToTime(X,e.clientX-X.el.getBoundingClientRect().left); if(t===null) return;
-    const o=vl.find(o=>o.id===id); if(o){o.t=t;draw();info();}
-  });
-  const end=()=>{if(drag&&drag.id===id){drag=null;if(X===D)fitFor(id);}};
-  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
-  return el;
+// ---- magnet: snap a price to the open/high/low/close of the candle at time t when it is within ~16px
+function snapP(X,t,price){
+  if(!mag||t===null||price===null) return price;
+  const a=X.data; if(!a.length) return price;
+  const j=Math.min(lb(a,t+1)-1,a.length-1); if(j<0) return price;
+  const y0=yOf(X,price); if(y0===null) return price;
+  let best=price, bd=16;
+  [a[j].open,a[j].high,a[j].low,a[j].close].forEach(c=>{const y=yOf(X,c); if(y!==null&&Math.abs(y-y0)<bd){bd=Math.abs(y-y0);best=c;}});
+  return best;
 }
-function drawOne(X){
-  const xs=new Map(); vl.forEach(o=>xs.set(o.id,xOf(X,X===D?dayOf(o.t):o.t)));
-  const k=vl.map(o=>o.id+':'+o.t+':'+xs.get(o.id)).join();
-  if(k===X.key) return; X.key=k;
-  const s=sorted(); let sh=''; const col=new Map();
-  s.forEach((o,i)=>col.set(o.id,PAL[Math.floor(i/2)%PAL.length]));
-  X.sl.innerHTML=sh;
-  X.els.forEach((el,id)=>{if(!vl.some(o=>o.id===id)){el.remove();X.els.delete(id);}});
-  vl.forEach(o=>{
-    let el=X.els.get(o.id);
-    if(!el){el=mkHandle(X,o.id);X.ov.appendChild(el);X.els.set(o.id,el);}
-    el.style.setProperty('--c','rgb('+col.get(o.id)+')');
-    const x=xs.get(o.id);
-    el.style.display=x===null?'none':'block';
-    if(x!==null) el.style.left=x+'px';
-  });
-}
-function draw(){ drawOne(D); drawOne(H); }
-D.c.timeScale().subscribeVisibleLogicalRangeChange(draw);
-H.c.timeScale().subscribeVisibleLogicalRangeChange(draw);
-new ResizeObserver(draw).observe($('cd')); new ResizeObserver(draw).observe($('ch'));
-(function loop(){draw();paint(D);paint(H);requestAnimationFrame(loop);})(); // keeps lines glued to candles while zooming/panning
 
-const fmt=fDT;
-function paint(X){ if(X.pd===X.data) return; X.pd=X.data; X.s.setData(X.data); }
-// parallel crosshair: hovering a daily candle shows the crosshair at its start on H1, and vice versa
-function mirror(S,T,p){
+// ---- number formatting
+const sym=()=>$('sym').value.trim().toUpperCase();
+const isCrypto=()=>/^(BTC|ETH|SOL|XRP|ADA|DOGE|LTC|BNB|DOT|AVAX|LINK|MATIC|TRX|SHIB)/.test(sym());
+const isFx=()=>sym().includes('/')&&!isCrypto();
+const dg=()=>isFx()?(sym().includes('JPY')?3:(sym().includes('XAU')||sym().includes('XAG')?2:5)):2;
+const pipSize=()=>sym().includes('JPY')?0.01:(sym().includes('XAU')||sym().includes('XAG')?0.1:0.0001);
+const diffTxt=d=>isFx()?(d/pipSize()).toFixed(1)+' pips':d.toFixed(dg())+' pts';
+const r1=n=>Math.round(n*10)/10;
+
+// ---- drawing layer (everything is stored as time + price, so it shows on both charts)
+function render(X){
+  const W=X.el.clientWidth, H=X.el.clientHeight; if(!W||!H) return;
+  let svg='', html='';
+  const line=(x1,y1,x2,y2,c,w,da)=>'<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+c+'" stroke-width="'+w+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';
+  const rect=(x,y,w,h,f)=>'<rect x="'+r1(x)+'" y="'+r1(y)+'" width="'+r1(w)+'" height="'+r1(h)+'" fill="'+f+'"/>';
+  const kn=(id,k,x,y,ic)=>{html+='<div class="kn" data-id="'+id+'" data-k="'+k+'" style="left:'+r1(x)+'px;top:'+r1(y)+'px">'+ic+'</div>';};
+  const xb=(id,x,y)=>{html+='<div class="x" data-id="'+id+'" style="left:'+r1(x)+'px;top:'+r1(y)+'px">×</div>';};
+  const lab=(x,y,txt,c)=>{html+='<div class="lb" style="left:'+r1(x)+'px;top:'+r1(y)+'px;'+(c?'color:'+c+';':'')+'">'+txt+'</div>';};
+  const d2=dg();
+  dr.forEach(d=>{
+    if(d.type==='v'){
+      const x=xOf(X,d.t); if(x===null) return;
+      svg+=line(x,0,x,H,'#ffb020',2,'6 4'); kn(d.id,'v',x,34,'⇔'); xb(d.id,x,62);
+    }else if(d.type==='h'){
+      const y=yOf(X,d.p); if(y===null) return;
+      svg+=line(0,y,W,y,'#4fc3f7',1.5,'6 4'); kn(d.id,'h',30,y,'⇕'); xb(d.id,60,y);
+      lab(W-70,y-18,d.p.toFixed(d2),'#4fc3f7');
+    }else if(d.type==='t'){
+      const x1=xOf(X,d.t1),y1=yOf(X,d.p1),x2=xOf(X,d.t2),y2=yOf(X,d.p2);
+      if(x1===null||y1===null||x2===null||y2===null) return;
+      svg+=line(x1,y1,x2,y2,'#ba68c8',2); kn(d.id,'p1',x1,y1,'●'); kn(d.id,'p2',x2,y2,'●'); xb(d.id,(x1+x2)/2,(y1+y2)/2-24);
+    }else{
+      const long=d.type==='long';
+      const x0=xOf(X,d.t0); let x1=xOf(X,d.t1);
+      const yE=yOf(X,d.p0), yT=yOf(X,d.tp), yS=yOf(X,d.sl);
+      if(x0===null||x1===null||yE===null||yT===null||yS===null) return;
+      if(x1<x0+30) x1=x0+30;
+      const xm=(x0+x1)/2, rw=Math.abs(d.tp-d.p0), rk=Math.abs(d.p0-d.sl);
+      svg+=rect(x0,Math.min(yE,yT),x1-x0,Math.abs(yE-yT),'rgba(38,166,154,.25)')+rect(x0,Math.min(yE,yS),x1-x0,Math.abs(yE-yS),'rgba(239,83,80,.25)')+
+          line(x0,yE,x1,yE,'#9aa7b4',1.5)+line(x0,yT,x1,yT,'#26a69a',2)+line(x0,yS,x1,yS,'#ef5350',2);
+      lab(x0+4,Math.min(yE,yT)+3,'TP '+d.tp.toFixed(d2)+' · +'+(rw/d.p0*100).toFixed(2)+'% · +'+diffTxt(rw),'#9be3d8');
+      lab(x0+4,Math.max(yE,yS)-21,'SL '+d.sl.toFixed(d2)+' · −'+(rk/d.p0*100).toFixed(2)+'% · −'+diffTxt(rk),'#ffb4b2');
+      lab(x0+4,yE+(long?3:-21),(long?'Long':'Short')+' @ '+d.p0.toFixed(d2)+' · R:R '+(rk?(rw/rk).toFixed(2):'—'));
+      kn(d.id,'tp',xm,yT,'⇕'); kn(d.id,'sl',xm,yS,'⇕'); kn(d.id,'mv',x0,yE,'✥'); kn(d.id,'w',x1,yE,'⇔'); xb(d.id,xm,yE);
+    }
+  });
+  if(pend){const x=xOf(X,pend.t),y=yOf(X,pend.p); if(x!==null&&y!==null) svg+='<circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="5" fill="#ba68c8"/>';}
+  const out='<svg class="sv" width="'+W+'" height="'+H+'">'+svg+'</svg>'+html;
+  if(out!==X.last){X.last=out;X.sl.innerHTML=out;}
+}
+(function loop(){render(T);render(B);requestAnimationFrame(loop);})();
+
+// ---- drag handles / delete chips (delegated; a temporary full-size surface keeps the drag alive while the layer re-renders)
+function applyDrag(X,d,k,st,t,p){
+  if(t===null||p===null) return;
+  if(k!=='v'&&k!=='w'&&k!=='mv') p=snapP(X,t,p);
+  const eps=Math.abs(d.p0||1)*1e-6;
+  if(k==='v') d.t=t;
+  else if(k==='h') d.p=p;
+  else if(k==='p1'){d.t1=t;d.p1=p;}
+  else if(k==='p2'){d.t2=t;d.p2=p;}
+  else if(k==='tp') d.tp=d.type==='long'?Math.max(p,d.p0+eps):Math.min(p,d.p0-eps);
+  else if(k==='sl') d.sl=d.type==='long'?Math.min(p,d.p0-eps):Math.max(p,d.p0+eps);
+  else if(k==='w') d.t1=Math.max(t,d.t0+X.sec);
+  else if(k==='mv'){const dt=t-st.t, dp=p-st.p; d.t0=st.d.t0+dt; d.t1=st.d.t1+dt; d.p0=st.d.p0+dp; d.tp=st.d.tp+dp; d.sl=st.d.sl+dp;}
+}
+function onDown(X,e){
+  const k=e.target.closest&&e.target.closest('.kn,.x'); if(!k) return;
+  const id=+k.dataset.id;
+  if(k.classList.contains('x')){dr=dr.filter(d=>d.id!==id); e.stopPropagation(); return;}
+  const d=dr.find(o=>o.id===id); if(!d) return;
+  e.preventDefault();
+  const r0=X.el.getBoundingClientRect();
+  const st={t:xToTime(X,e.clientX-r0.left),p:X.s.coordinateToPrice(e.clientY-r0.top),d:Object.assign({},d)};
+  const sf=document.createElement('div'); sf.className='sf'; X.ov.appendChild(sf);
+  try{sf.setPointerCapture(e.pointerId);}catch(_){}
+  sf.onpointermove=ev=>{
+    const r=X.el.getBoundingClientRect();
+    applyDrag(X,d,k.dataset.k,st,xToTime(X,ev.clientX-r.left),X.s.coordinateToPrice(ev.clientY-r.top));
+  };
+  sf.onpointerup=sf.onpointercancel=()=>sf.remove();
+}
+T.ov.addEventListener('pointerdown',e=>onDown(T,e));
+B.ov.addEventListener('pointerdown',e=>onDown(B,e));
+
+// ---- creating drawings by tapping a chart
+function atr(X,i){const a=X.data,n=Math.min(14,a.length);let s=0;for(let q=a.length-n;q<a.length;q++)s+=a[q].high-a[q].low;return n?s/n:0;}
+function tap(X,p){
+  if(mode==='cur'||!p.point) return;
+  const t=p.time||xToTime(X,p.point.x), raw=X.s.coordinateToPrice(p.point.y);
+  if(!t||raw===null) return;
+  const price=snapP(X,t,raw);
+  if(mode==='v') dr.push({id:++nid,type:'v',t});
+  else if(mode==='h') dr.push({id:++nid,type:'h',p:price});
+  else if(mode==='t'){
+    if(!pend){pend={t,p:price};setHint();return;}
+    dr.push({id:++nid,type:'t',t1:pend.t,p1:pend.p,t2:t,p2:price}); pend=null; setMode('cur');
+  }else{
+    const long=mode==='long', a=atr(X)||price*0.002;
+    dr.push({id:++nid,type:mode,t0:t,p0:price,t1:t+12*X.sec,tp:long?price+2*a:price-2*a,sl:long?price-a:price+a});
+    setMode('cur');
+  }
+}
+T.c.subscribeClick(p=>tap(T,p));
+B.c.subscribeClick(p=>tap(B,p));
+
+// ---- tools
+const HINTS={cur:'Drag the round handles to move a drawing, tap × to delete it. Every drawing appears on both charts. Magnet snaps to open/high/low/close.',
+  h:'Tap a chart to place a horizontal line.',v:'Tap a candle to place a vertical line.',
+  t:'Tap the start point of the trend line, then the end point.',
+  long:'Tap the entry point of the long position.',short:'Tap the entry point of the short position.'};
+function setHint(){$('info').textContent=(mode==='t'&&pend)?'Now tap the end point.':HINTS[mode];}
+function setMode(m){mode=m;pend=null;
+  [['cur','bCur'],['h','bH'],['v','bV'],['t','bTr'],['long','bLong'],['short','bShort']].forEach(a=>$(a[1]).classList.toggle('on',m===a[0]));
+  setHint();}
+$('bCur').onclick=()=>setMode('cur'); $('bH').onclick=()=>setMode('h'); $('bV').onclick=()=>setMode('v');
+$('bTr').onclick=()=>setMode('t'); $('bLong').onclick=()=>setMode('long'); $('bShort').onclick=()=>setMode('short');
+$('bClr').onclick=()=>{dr=[];pend=null;};
+setMode('cur');
+
+// ---- parallel crosshair
+function mirror(S,Tg,p){
   if(!xh||performance.now()<S.xl) return;
   try{
-    T.xl=performance.now()+60;
-    if(!p.time||!p.point){T.c.clearCrosshairPosition();return;}
+    Tg.xl=performance.now()+60;
+    if(!p.time||!p.point){Tg.c.clearCrosshairPosition();return;}
     const price=S.s.coordinateToPrice(p.point.y); if(price===null) return;
     let t;
-    if(S===D){const i=lb(H.data,p.time); if(i>=H.data.length) return; t=H.data[i].time;}
-    else{const j=lb(D.data,p.time+1)-1; if(j<0) return; t=D.data[j].time;}
-    T.c.setCrosshairPosition(price,t,T.s);
+    if(S.sec>=Tg.sec){const i=lb(Tg.data,p.time); if(i>=Tg.data.length) return; t=Tg.data[i].time;}
+    else{const j=lb(Tg.data,p.time+1)-1; if(j<0) return; t=Tg.data[j].time;}
+    Tg.c.setCrosshairPosition(price,t,Tg.s);
   }catch(e){}
 }
-D.c.subscribeCrosshairMove(p=>mirror(D,H,p));
-H.c.subscribeCrosshairMove(p=>mirror(H,D,p));
-function info(){
-  const s=sorted(), h=H.data;
-  if(!s.length){$('info').textContent=HINT;return;}
-  let out=[];
-  for(let k=0;k+1<s.length&&out.length<4;k+=2){
-    const i=lb(h,s[k].t), j=lb(h,s[k+1].t)-1;
-    let line='<b>بازه '+(k/2+1)+':</b> '+fmt(s[k].t)+' تا '+fmt(s[k+1].t);
-    if(j<i) line+=' | کندل H1 نیست';
-    else{
-      let hi=-Infinity, lo=Infinity;
-      for(let q=i;q<=j;q++){hi=Math.max(hi,h[q].high);lo=Math.min(lo,h[q].low);}
-      const sym=$('sym').value.toUpperCase();
-      const pip=sym.includes('JPY')?0.01:sym.includes('XAU')?0.1:0.0001;
-      line+=' | '+(j-i+1)+' کندل H1 | بالا '+hi.toFixed(5)+' | پایین '+lo.toFixed(5)+' | رنج '+((hi-lo)/pip).toFixed(1)+' پیپ';
-    }
-    out.push(line);
-  }
-  if(h.length&&s.some(o=>o.t<h[0].time)) out.push('⚠ یک خط قدیمی‌تر از دیتای H1 لودشده است (حدود ۹ ماه اخیر) و روی H1 دیده نمی‌شه.');
-  {const f=s[0]; out.push('<small>موقعیت خط اول: D1 x='+(xOf(D,dayOf(f.t))===null?'—':Math.round(xOf(D,dayOf(f.t))))+' | H1 x='+(xOf(H,f.t)===null?'—':Math.round(xOf(H,f.t)))+'</small>');}
-  if(s.length%2) out.push('یک خط تنهاست؛ خط بعدی رو بذار تا بازه بسازه. (زمان UTC)');
-  else out.push('زمان‌ها UTC هستن.');
-  $('info').innerHTML=out.join('<br>');
-}
-function centerH(t){
-  const r=H.c.timeScale().getVisibleLogicalRange(), w=r?r.to-r.from:120, i=lb(H.data,t);
-  H.c.timeScale().setVisibleLogicalRange({from:i-w/2,to:i+w/2});
-}
-function fitFor(id){
-  const s=sorted(), k=s.findIndex(o=>o.id===id); if(k<0) return;
-  const a=s[k-(k%2)], b=s[k-(k%2)+1]; if(!b){centerH(a.t);return;}
-  const i=lb(H.data,a.t), j=lb(H.data,b.t)-1;
-  if(j>=i) H.c.timeScale().setVisibleLogicalRange({from:i-4,to:j+4});
-}
-function addAt(X,p){
-  if(!p.point) return;
-  const t=p.time||xToTime(X,p.point.x); if(!t) return;
-  const o={id:++nid,t}; lastId=o.id; vl.push(o); draw(); info();
-  if(X===D) fitFor(o.id);
-}
-function addLine(X,p){
-  if(!p.point) return;
-  const price=X.s.coordinateToPrice(p.point.y); if(price===null) return;
-  [D,H].forEach(Y=>lines.push({s:Y.s,l:Y.s.createPriceLine({price,color:'#4fc3f7',lineWidth:1,lineStyle:2,axisLabelVisible:true})}));
-}
-D.c.subscribeClick(p=>{
-  if(mode==='none') return;
-  if(mode==='line') return addLine(D,p);
-  if(mode==='vl') return addAt(D,p);
-  if(!p.time) return; // candle mode: lines at the candle's start and at the start of the next one
-  const t=p.time;
-  if(dayPair&&dayPair.single){
-    const A=vl.find(o=>o.id===dayPair.a), B=vl.find(o=>o.id===dayPair.b);
-    if(A&&B){A.t=Math.min(A.t,t);B.t=Math.max(B.t,t+86400);dayPair.single=false;lastId=A.id;draw();info();fitFor(A.id);return;}
-  }
-  const a={id:++nid,t}, b={id:++nid,t:t+86400};
-  vl.push(a,b); dayPair={a:a.id,b:b.id,single:true}; lastId=a.id; draw(); info(); fitFor(a.id);
-});
-H.c.subscribeClick(p=>{
-  if(mode==='line') addLine(H,p);
-  else if(mode==='vl') addAt(H,p);
-});
+T.c.subscribeCrosshairMove(p=>mirror(T,B,p));
+B.c.subscribeCrosshairMove(p=>mirror(B,T,p));
+$('bMag').onclick=()=>{mag=!mag;LS.set('mag',mag?'1':'0');$('bMag').classList.toggle('on',mag);};
+$('bMag').classList.toggle('on',mag);
+$('bXh').onclick=()=>{xh=!xh;$('bXh').classList.toggle('on',xh);if(!xh){try{T.c.clearCrosshairPosition();B.c.clearCrosshairPosition();}catch(e){}}};
 
-let sync=false;
+// ---- time sync (both charts show the same time window)
 function toLg(X,t){const a=X.data;if(!a.length)return 0;const j=lb(a,t+1)-1;
   if(j<0)return -0.5+(t-a[0].time)/X.sec;
   const f=(t-a[j].time)/X.sec; return j-0.5+(j===a.length-1?f:Math.min(f,1));}
-function toTime(X,lg){const a=X.data;const j=Math.max(0,Math.min(a.length-1,Math.floor(lg+0.5)));return a[j].time+(lg-(j-0.5))*X.sec;}
-function follow(S,T,r){
-  if(!r||!S.data.length||!T.data.length||performance.now()<S.lock) return;
-  T.lock=performance.now()+250;
-  T.c.timeScale().setVisibleLogicalRange({from:toLg(T,toTime(S,r.from)),to:toLg(T,toTime(S,r.to))});
+function toTime(X,lg){const a=X.data;if(!a.length)return 0;const j=Math.max(0,Math.min(a.length-1,Math.floor(lg+0.5)));return a[j].time+(lg-(j-0.5))*X.sec;}
+function follow(S,Tg,r){
+  if(!r||!S.data.length||!Tg.data.length||performance.now()<S.lock) return;
+  Tg.lock=performance.now()+250;
+  Tg.c.timeScale().setVisibleLogicalRange({from:toLg(Tg,toTime(S,r.from)),to:toLg(Tg,toTime(S,r.to))});
 }
-D.c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(sync)follow(D,H,r);});
-H.c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(sync)follow(H,D,r);});
-$('bSync').onclick=()=>{sync=!sync;$('bSync').classList.toggle('on',sync);if(sync)follow(D,H,D.c.timeScale().getVisibleLogicalRange());};
-$('bFit').onclick=()=>{const s=sorted(); if(s.length) fitFor(lastId||s[0].id);};
-const P={D:{el:$('pD'),st:'n'},H:{el:$('pH'),st:'n'}};
+T.c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(sync)follow(T,B,r);});
+B.c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(sync)follow(B,T,r);});
+$('bSync').onclick=()=>{sync=!sync;$('bSync').classList.toggle('on',sync);if(sync)follow(T,B,T.c.timeScale().getVisibleLogicalRange());};
+
+// ---- timeframe boxes
+function setTF(X,key,id){
+  X.tf=key; X.sec=TFS[key].sec; X.first=true; X.data=[]; X.s.setData([]); LS.set(id,key);
+  if($('key').value) refresh([X]);
+}
+$('tfT').onchange=()=>setTF(T,$('tfT').value,'tfT');
+$('tfB').onchange=()=>setTF(B,$('tfB').value,'tfB');
+
+// ---- minimise / maximise
+const P={T:{el:$('pT'),st:'n'},B:{el:$('pB'),st:'n'}};
 function applyPanels(){
-  ['D','H'].forEach(k=>{
-    const o=P[k], other=P[k==='D'?'H':'D'];
-    o.el.classList.toggle('min',o.st==='min');
-    o.el.classList.toggle('max',o.st==='max');
-    o.el.classList.toggle('hide',other.st==='max');
+  ['T','B'].forEach(k=>{
+    const o=P[k], other=P[k==='T'?'B':'T'];
+    o.el.classList.toggle('min',o.st==='min'); o.el.classList.toggle('max',o.st==='max'); o.el.classList.toggle('hide',other.st==='max');
     o.el.querySelector('[data-a=min]').textContent=o.st==='min'?'▢':'—';
     o.el.querySelector('[data-a=max]').textContent=o.st==='max'?'⤡':'⤢';
   });
-  setTimeout(draw,60);
 }
 document.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{
   const k=b.dataset.p, o=P[k];
-  if(b.dataset.a==='max'){o.st=o.st==='max'?'n':'max'; if(o.st==='max') P[k==='D'?'H':'D'].st='n';}
+  if(b.dataset.a==='max'){o.st=o.st==='max'?'n':'max'; if(o.st==='max') P[k==='T'?'B':'T'].st='n';}
   else o.st=o.st==='min'?'n':'min';
   applyPanels();
 });
-function setMode(m){mode=m;
-  $('bVl').classList.toggle('on',m==='vl');$('bDay').classList.toggle('on',m==='day');$('bLine').classList.toggle('on',m==='line');$('bNone').classList.toggle('on',m==='none');}
-$('bVl').onclick=()=>setMode('vl');
-$('bDay').onclick=()=>setMode('day');
-$('bNone').onclick=()=>setMode(mode==='none'?'day':'none');
-$('bLine').onclick=()=>setMode(mode==='line'?'vl':'line');
-$('bXh').onclick=()=>{xh=!xh;$('bXh').classList.toggle('on',xh);if(!xh){try{D.c.clearCrosshairPosition();H.c.clearCrosshairPosition();}catch(e){}}};
-$('bClr').onclick=()=>{lines.forEach(o=>o.s.removePriceLine(o.l));lines=[];vl=[];dayPair=null;draw();info();};
 
+// ---- load / auto refresh
 function startTimer(){
   clearInterval(timer);
   const s=+$('every').value; if(!s) return;
-  timer=setInterval(()=>{if(document.visibilityState==='visible'&&$('key').value) refresh();},s*1000);
+  timer=setInterval(()=>{if(document.visibilityState==='visible'&&$('key').value) refresh(null);},s*1000);
 }
 $('every').onchange=startTimer;
 $('go').onclick=()=>{
   LS.set('td_key',$('key').value.trim()); LS.set('td_sym',$('sym').value.trim());
-  first=true; vl=[]; draw(); refresh(); startTimer();
+  T.first=B.first=true; refresh(null); startTimer();
 };
-if($('key').value){refresh();startTimer();}
+if(fromLink){ $('st').style.color='var(--a)'; $('st').textContent='Symbol '+$('sym').value+' is ready — press Load.'; }
+else if($('key').value){refresh(null);startTimer();}
 }
 </script>
 </body>
