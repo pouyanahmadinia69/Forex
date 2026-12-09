@@ -67,6 +67,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <button id="bTr">Trend Line</button>
   <button id="bLong">Long Position</button>
   <button id="bShort">Short Position</button>
+  <button id="bLC">Long Candle</button>
+  <button id="bSC">Short Candle</button>
   <button id="bMag" class="on">Magnet</button>
   <button id="bXh" class="on">Parallel Crosshair</button>
   <button id="bSync" class="on">Time Sync</button>
@@ -290,6 +292,13 @@ function tap(X,p){
   if(mode==='cur'||!p.point) return;
   const t=p.time||xToTime(X,p.point.x), raw=X.s.coordinateToPrice(p.point.y);
   if(!t||raw===null) return;
+  if(mode==='lc'||mode==='sc'){ // entry at 50% of the tapped candle, stop at its low (long) / high (short), 1:2 R:R
+    const a=X.data, bar=a[Math.min(lb(a,t+1)-1,a.length-1)]; if(!bar) return;
+    const long=mode==='lc', mid=(bar.high+bar.low)/2, risk=Math.abs(bar.high-bar.low)/2||mid*0.001;
+    dr.push({id:++nid,type:long?'long':'short',t0:bar.time,p0:mid,t1:bar.time+12*X.sec,
+      sl:long?mid-risk:mid+risk,tp:long?mid+2*risk:mid-2*risk});
+    setMode('cur'); return;
+  }
   const price=snapP(X,t,raw);
   if(mode==='v') dr.push({id:++nid,type:'v',t});
   else if(mode==='h') dr.push({id:++nid,type:'h',p:price});
@@ -309,12 +318,14 @@ B.c.subscribeClick(p=>tap(B,p));
 const HINTS={cur:'Drag the round handles to move a drawing, tap × to delete it. Every drawing appears on both charts. Magnet snaps to open/high/low/close.',
   h:'Tap a chart to place a horizontal line.',v:'Tap a candle to place a vertical line.',
   t:'Tap the start point of the trend line, then the end point.',
+  lc:'Tap a candle: long entry at its 50% level, stop loss at its low, take profit at 1:2 R:R.',sc:'Tap a candle: short entry at its 50% level, stop loss at its high, take profit at 1:2 R:R.',
   long:'Tap the entry point of the long position.',short:'Tap the entry point of the short position.'};
 function setHint(){$('info').textContent=(mode==='t'&&pend)?'Now tap the end point.':HINTS[mode];}
 function setMode(m){mode=m;pend=null;
-  [['cur','bCur'],['h','bH'],['v','bV'],['t','bTr'],['long','bLong'],['short','bShort']].forEach(a=>$(a[1]).classList.toggle('on',m===a[0]));
+  [['cur','bCur'],['h','bH'],['v','bV'],['t','bTr'],['long','bLong'],['short','bShort'],['lc','bLC'],['sc','bSC']].forEach(a=>$(a[1]).classList.toggle('on',m===a[0]));
   setHint();}
 $('bCur').onclick=()=>setMode('cur'); $('bH').onclick=()=>setMode('h'); $('bV').onclick=()=>setMode('v');
+$('bLC').onclick=()=>setMode('lc'); $('bSC').onclick=()=>setMode('sc');
 $('bTr').onclick=()=>setMode('t'); $('bLong').onclick=()=>setMode('long'); $('bShort').onclick=()=>setMode('short');
 $('bClr').onclick=()=>{dr=[];pend=null;};
 setMode('cur');
